@@ -17,13 +17,13 @@ class Account
 }
  public class App 
 {
- private static final ArrayList<Account> accounts = new ArrayList<>();
+ private static final ArrayList<Account> a = new ArrayList<>();
   private static Account findById(int id)
   {
-   for (int i = 0; i < accounts.size(); i++)
+   for (int i = 0; i < a.size(); i++)
     {
-      if (accounts.get(i).id == id)
-        return accounts.get(i);
+      if (a.get(i).id == id)
+        return a.get(i);
     }
      return null;
   }
@@ -54,7 +54,7 @@ class Account
                System.out.print("Deposit: ");
                 BigDecimal bal = sc.nextBigDecimal();
                String hashedPin = BCrypt.hashpw(rawPin, BCrypt.gensalt());
-                accounts.add(new Account(id, hashedPin, bal));
+                a.add(new Account(id, hashedPin, bal));
                System.out.println("Account created.");
                 }
             case 2 -> 
