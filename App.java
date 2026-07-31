@@ -7,12 +7,12 @@ class Account
 {
   int id;
   String hashedPin;
-  BigDecimal balance;
-  public Account(int id, String hashedPin, BigDecimal balance) 
+  BigDecimal bal;
+  public Account(int id, String hashedPin, BigDecimal bal) 
    {
      this.id = id;
      this.hashedPin = hashedPin;
-     this.balance = balance;
+     this.bal = bal;
    }
 }
  public class App 
@@ -68,7 +68,7 @@ class Account
                  BigDecimal amt = sc.nextBigDecimal();
                  if (amt.compareTo(BigDecimal.ZERO) > 0)
                  {
-                   acc.balance = acc.balance.add(amt);
+                   acc.bal = acc.bal.add(amt);
                    System.out.println("Deposited.");
                  }
              }
@@ -87,17 +87,17 @@ class Account
                   {
                     System.out.println("Error: Invalid PIN");
                   }
-                 else if (amt.compareTo(BigDecimal.ZERO) <= 0 || amt.compareTo(acc.balance) > 0)
+                 else if (amt.compareTo(BigDecimal.ZERO) <= 0 || amt.compareTo(acc.bal) > 0)
                   {
                     System.out.println("Error: Refused (Insufficient funds / Invalid amount)");
                   }
                  else 
                   {
-                    acc.balance = acc.balance.subtract(amt);
+                    acc.bal = acc.bal.subtract(amt);
                     System.out.println("Withdrawn.");
                   }
                 }    
-                case 4 -> System.out.println(acc != null ? "Balance: ₹" + acc.balance : "Error: Not found");
+                case 4 -> System.out.println(acc != null ? "Balance: ₹" + acc.bal : "Error: Not found");
             }
         }
         sc.close();
